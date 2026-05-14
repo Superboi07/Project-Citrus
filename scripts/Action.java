@@ -14,7 +14,27 @@ public class Action {
         }
     }
 
-    public void exit() {
+    public static void exit() {
         System.exit(0);
+    }
+
+    public static void help() {
+        Game.help();
+    }
+    
+    public static void notebook() {
+        Game.notebook();
+    }
+
+    public static void inventory() {
+        Game.inventory();
+    }
+
+    public static void status() {
+        Game.status();
+    }
+
+    public static void origin() {
+        Game.recall("origin");
     }
 }

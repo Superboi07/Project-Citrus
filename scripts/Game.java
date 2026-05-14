@@ -1,6 +1,7 @@
 import java.util.Scanner;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Game {
     static final String ANSI_RESET = "\u001b[0m";
@@ -21,23 +22,35 @@ public class Game {
     static Scanner scan = new Scanner(System.in);
     static int playerLevel = 100;
     static String gameState = "";
+    static ArrayList<String> inventory = new ArrayList<>();
+
+    static int rng;
+    static String seed;
 
     public static void main(String[] args) {
         System.out.print(intuitionFont + "You feel like your name is: " + playerFont);
-        playerName = scan.nextLine();
-        actions.add(new Action("intuition help",
-                intuitionFont + "You can always ask your " + playerFont + "intuition" + intuitionFont + " for "
+        // playerName = scan.nextLine();
+        playerName = "John";
+        actions.add(new Action("help",
+                intuitionFont + "You can always ask your intuition for "
                         + playerFont + "help" + intuitionFont + ".\n",
-                ""));
+                "help"));
         actions.add(new Action("use notebook", intuitionFont + "You can always " + playerFont + "use" + intuitionFont
-                + " your " + playerFont + "notebook" + intuitionFont + ".\n", ""));
+                + " your " + playerFont + "notebook" + intuitionFont + ".\n", "notebook"));
         actions.add(new Action("recall origin", intuitionFont + "You can typcally " + playerFont + "recall"
-                + intuitionFont + " your " + playerFont + "origin" + intuitionFont + ".\n", ""));
+                + intuitionFont + " your " + playerFont + "origin" + intuitionFont + ".\n", "origin"));
         actions.add(new Action("inventory",
-                intuitionFont + "You can typcally check your " + playerFont + "inventory" + intuitionFont + ".\n", ""));
+                intuitionFont + "You can typcally check your " + playerFont + "inventory" + intuitionFont + ".\n",
+                "inventory"));
+        actions.add(new Action("status",
+                intuitionFont + "You can typcally check your " + playerFont + "status" + intuitionFont + ".\n",
+                "status"));
         actions.add(new Action("exit",
                 intuitionFont + "And you can always " + playerFont + "exit" + intuitionFont + " without saving.\n",
                 "exit"));
+        Random rand = new Random();
+        rng = rand.nextInt();
+        gameState = "start";
         save();
         theDoor();
         help();
@@ -58,6 +71,7 @@ public class Game {
                 return;
             }
         }
+        System.out.println(intuitionFont + "You feel like you can't " + input + " right now.");
     }
 
     public static void save() {
@@ -76,5 +90,17 @@ public class Game {
         for (Action action : actions) {
             System.out.print(action.help);
         }
+    }
+
+    public static void notebook() {
+    }
+
+    public static void status() {
+    }
+
+    public static void inventory() {
+    }
+
+    public static void recall(String event) {
     }
 }
